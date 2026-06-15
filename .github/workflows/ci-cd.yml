@@ -1,0 +1,30 @@
+# Configure pipeline trigger on every code push to the main branch
+name: CI-CD Docker Build Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  # This represents our Agent Job running on a GitHub-hosted runner
+  DockerBuildJob:
+    name: Docker Image Build Agent Job
+    runs-on: ubuntu-latest
+
+    steps:
+    # Task 1: Source Code Checkout
+    - name: Source Code Checkout
+      uses: actions/checkout@v4
+
+    # Task 2: Docker Image Build
+    - name: Build Docker Image
+      run: |
+        docker build -t devops-lab-image:latest .
+
+    # Task 3: Display build success message
+    - name: Display build success message
+      run: |
+        echo "========================================="
+        echo "SUCCESS: Docker Image Built Successfully!"
+        echo "========================================="
